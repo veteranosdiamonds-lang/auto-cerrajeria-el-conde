@@ -329,6 +329,50 @@ html.motion-ready .reveal.in{opacity:1;transform:none}
   .hero-brand-mark,.hero-brand-mark:before,.hero-brand-mark:after{animation:none !important}
 }
 
+
+/* EL CONDE — exact horizontal centering on every viewport */
+.hero.hero-brand{
+  padding-left:0 !important;
+  padding-right:0 !important;
+  justify-items:center !important;
+}
+.hero-brand-stage{
+  width:100% !important;
+  max-width:100% !important;
+  margin-inline:auto !important;
+  padding-inline:0 !important;
+  display:grid !important;
+  place-items:center !important;
+  justify-self:center !important;
+  transform:none !important;
+}
+.hero-brand-mark{
+  width:min(96vw,1280px) !important;
+  max-width:100% !important;
+  margin-inline:auto !important;
+  justify-self:center !important;
+  position:relative !important;
+  left:0 !important;
+  right:0 !important;
+  transform-origin:50% 50% !important;
+  animation:condeCenteredFloat 10s ease-in-out infinite !important;
+}
+.hero-brand-logo{
+  display:block !important;
+  width:100% !important;
+  margin-inline:auto !important;
+  object-position:50% 50% !important;
+}
+@keyframes condeCenteredFloat{
+  0%,100%{transform:translate3d(0,0,0) rotateX(0deg)}
+  50%{transform:translate3d(0,-10px,0) rotateX(2deg)}
+}
+@media(max-width:640px){
+  .hero-brand-stage{width:100% !important;margin-inline:auto !important}
+  .hero-brand-mark{width:100% !important;max-width:100% !important;margin-inline:auto !important}
+  .hero-brand-logo{width:100% !important}
+}
+
 </style>
 </head>
 <body>
