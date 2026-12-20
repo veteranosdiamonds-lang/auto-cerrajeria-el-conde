@@ -272,7 +272,7 @@ try{
   const count=240;const pos=new Float32Array(count*3);for(let i=0;i<count;i++){pos[i*3]=(Math.random()-.5)*14;pos[i*3+1]=(Math.random()-.5)*8;pos[i*3+2]=(Math.random()-.5)*9-2}
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
   particles=new THREE.Points(geo,new THREE.PointsMaterial({color:0xd8b46a,size:.025,transparent:true,opacity:.65}));scene.add(particles);
-  if(!reduce&&gsap&&ScrollTrigger)document.querySelector('.journey').classList.add('webgl-ready');else canvas.style.display='none';
+  if(!reduce&&gsap&&ScrollTrigger)document.querySelector('.journey').classList.add('webgl-ready');else{canvas.style.display='none';renderer.dispose();renderer=null;}
   const resize=()=>{if(!renderer)return;const w=canvas.clientWidth||innerWidth,h=canvas.clientHeight||innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};addEventListener('resize',resize);
   let last=0;renderer.setAnimationLoop((time)=>{if(document.hidden||!rafEnabled)return;const t=time*.00025;lockGroup.rotation.y+=(targetRot-lockGroup.rotation.y)*.035;lockGroup.rotation.x+=(targetTilt-lockGroup.rotation.x)*.035;particles.rotation.y=t*.2;renderer.render(scene,camera);last=time});
 }catch(err){canvas.style.display='none';document.querySelector('.journey-pin').style.background='radial-gradient(circle at 70% 50%,rgba(216,180,106,.18),transparent 35%),#090909';}
