@@ -240,14 +240,35 @@ if(!reduce&&motion){
 const reveals=document.querySelectorAll('.reveal');
 if(!reduce&&gsap&&ScrollTrigger){
   document.documentElement.classList.add('motion-ready');
-  gsap.utils.toArray('.reveal:not(.tile)').forEach((el)=>{
-    gsap.fromTo(el,{autoAlpha:0,y:22},{autoAlpha:1,y:0,duration:.85,ease:'power2.out',clearProps:'transform',scrollTrigger:{trigger:el,start:'top 88%',once:true}});
-  });
-  if(!motion?.inView){
-    gsap.utils.toArray('.bento').forEach((group)=>{
-      gsap.fromTo(group.querySelectorAll('.tile'),{autoAlpha:0,y:18},{autoAlpha:1,y:0,duration:.7,stagger:.1,ease:'power2.out',scrollTrigger:{trigger:group,start:'top 82%',once:true}});
+  /* Responsive hero choreography and section entrances. matchMedia reverts
+     the animations cleanly when the viewport crosses the mobile breakpoint. */
+  const gsapMedia=gsap.matchMedia();
+  gsapMedia.add({isMobile:"(max-width: 640px)"},({conditions})=>{
+    const {isMobile}=conditions;
+    const heroTimeline=gsap.timeline({defaults:{ease:"power3.out"}});
+    heroTimeline
+      .from(".hero-brand-logo",{autoAlpha:0,y:isMobile?18:28,scale:.975,duration:isMobile?.72:.9})
+      .from(".hero-brand-caption span",{autoAlpha:0,y:10,duration:.42},"-=.34")
+      .from(".hero-brand-caption strong",{autoAlpha:0,y:12,duration:.5},"-=.26")
+      .from(".hero-brand-caption small",{autoAlpha:0,y:8,duration:.38},"-=.3")
+      .from(".hero-copy p",{autoAlpha:0,y:12,duration:.48},"-=.08")
+      .from(".hero-actions .btn",{autoAlpha:0,y:10,stagger:.09,duration:.42},"-=.18")
+      .from(".hero-proof",{autoAlpha:0,y:8,duration:.35},"-=.18");
+
+    /* Animate section containers, not the sticky journey wrapper. This keeps
+       its pinned 3D scene stable on touch devices. */
+    gsap.utils.toArray('main > section:not(.hero):not(.journey)').forEach((section)=>{
+      gsap.fromTo(section,{autoAlpha:0,y:isMobile?14:22},{
+        autoAlpha:1,y:0,duration:isMobile?.62:.78,ease:"power2.out",
+        clearProps:"transform,visibility",
+        scrollTrigger:{trigger:section,start:isMobile?"top 91%":"top 86%",once:true}
+      });
     });
-  }
+    gsap.fromTo(".journey-top",{autoAlpha:0,y:12},{
+      autoAlpha:1,y:0,duration:.62,ease:"power2.out",clearProps:"transform,visibility",
+      scrollTrigger:{trigger:".journey",start:"top 88%",once:true}
+    });
+  });
   gsap.to('.hero-brand-glow',{y:34,scale:1.08,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
   gsap.to('.hero-key-atmosphere',{y:-22,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
   document.querySelectorAll('.stat strong').forEach((el)=>{
@@ -258,6 +279,9 @@ if(!reduce&&gsap&&ScrollTrigger){
     el.textContent='0'+suffix;
     gsap.to(counter,{value:target,duration:1.35,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 88%',once:true},onUpdate:()=>{el.textContent=Math.round(counter.value)+suffix},onComplete:()=>{el.textContent=finalText}});
   });
+  /* Recalculate after fonts and page assets settle; never on every frame. */
+  document.fonts?.ready?.then(()=>ScrollTrigger.refresh());
+  window.addEventListener('load',()=>ScrollTrigger.refresh(),{once:true});
 }else reveals.forEach(el=>el.classList.add('in'));
 if(!reduce&&gsap&&ScrollTrigger){
   gsap.utils.toArray('.depth-card').forEach((card,i)=>{const img=card.querySelector('img');gsap.fromTo(img,{yPercent:-10,scale:1.18},{yPercent:10,scale:1.02,ease:'none',scrollTrigger:{trigger:card,start:'top bottom',end:'bottom top',scrub:1}});gsap.fromTo(card,{rotateY:i%2?5:-5,z:-90},{rotateY:0,z:0,ease:'none',scrollTrigger:{trigger:card,start:'top 90%',end:'center center',scrub:1}})});
