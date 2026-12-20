@@ -181,6 +181,14 @@
 <script src="https://unpkg.com/lucide@0.468.0"></script>
 <script type="module">
 let THREE=null,gsap=null,ScrollTrigger=null;
+/* MOTION_JS_INTEGRATION — Motion for vanilla JavaScript */
+let motion=null;
+try{
+  motion=await import('https://cdn.jsdelivr.net/npm/motion@14.11.1/+esm');
+}catch(e){
+  console.warn('Motion unavailable; keeping the existing CSS/GSAP fallbacks.',e);
+}
+
 try{THREE=await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js')}catch(e){console.warn('3D scene unavailable; using visual fallback.',e)}
 try{const m=await import('https://cdn.jsdelivr.net/npm/gsap@3.13.0/index.js');gsap=m.gsap||m.default}catch(e){console.warn('Scroll animation unavailable; using CSS fallback.',e)}
 try{const m=await import('https://cdn.jsdelivr.net/npm/gsap@3.13.0/ScrollTrigger.js');ScrollTrigger=m.ScrollTrigger||m.default}catch(e){console.warn('ScrollTrigger unavailable; using CSS fallback.',e)}
@@ -188,15 +196,61 @@ if(gsap&&ScrollTrigger)gsap.registerPlugin(ScrollTrigger);
 document.getElementById('year').textContent=new Date().getFullYear();
 if(window.lucide?.createIcons){lucide.createIcons({attrs:{'stroke-width':1.8,'stroke-linecap':'round','stroke-linejoin':'round'}});}
 const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Motion: soft spring entrances, responsive button gestures and section transitions. */
+if(!reduce&&motion){
+  const {animate,inView,hover,press,animateView}=motion;
+  if(inView){
+    document.querySelectorAll('.tile').forEach((tile,index)=>{
+      inView(tile,()=>{
+        animate(tile,{opacity:[0,1],y:[14,0],scale:[.99,1]},{
+          type:'spring',stiffness:285,damping:27,mass:.72,delay:index*.045
+        });
+      });
+    });
+  }
+  if(hover){
+    hover('.btn',(element)=>{
+      animate(element,{scale:1.025},{type:'spring',stiffness:480,damping:30});
+      return ()=>animate(element,{scale:1},{type:'spring',stiffness:480,damping:32});
+    });
+  }
+  if(press){
+    press('.btn',(element)=>{
+      animate(element,{scale:.975},{type:'spring',stiffness:520,damping:32});
+      return ()=>animate(element,{scale:1},{type:'spring',stiffness:520,damping:32});
+    });
+  }
+  /* This site is one-page: its internal navigation gets a quick crossfade
+     where the browser supports View Transitions, with smooth-scroll fallback. */
+  document.addEventListener('click',(event)=>{
+    const link=event.target.closest('a[href^="#"]');
+    if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    const id=decodeURIComponent(link.getAttribute('href').slice(1));
+    const target=document.getElementById(id);
+    if(!target)return;
+    event.preventDefault();
+    const update=()=>{
+      history.pushState(null,'','#'+encodeURIComponent(id));
+      target.scrollIntoView({behavior:'instant',block:'start'});
+    };
+    if(animateView&&document.startViewTransition){
+      try{animateView(update).new({opacity:1},{duration:.18});}
+      catch(error){target.scrollIntoView({behavior:'smooth',block:'start'});}
+    }else target.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+}
+
 const reveals=document.querySelectorAll('.reveal');
 if(!reduce&&gsap&&ScrollTrigger){
   document.documentElement.classList.add('motion-ready');
   gsap.utils.toArray('.reveal').forEach((el)=>{
     gsap.fromTo(el,{autoAlpha:0,y:22},{autoAlpha:1,y:0,duration:.85,ease:'power2.out',clearProps:'transform',scrollTrigger:{trigger:el,start:'top 88%',once:true}});
   });
-  gsap.utils.toArray('.bento').forEach((group)=>{
-    gsap.fromTo(group.querySelectorAll('.tile'),{autoAlpha:0,y:18},{autoAlpha:1,y:0,duration:.7,stagger:.1,ease:'power2.out',scrollTrigger:{trigger:group,start:'top 82%',once:true}});
-  });
+  if(!motion?.inView){
+    gsap.utils.toArray('.bento').forEach((group)=>{
+      gsap.fromTo(group.querySelectorAll('.tile'),{autoAlpha:0,y:18},{autoAlpha:1,y:0,duration:.7,stagger:.1,ease:'power2.out',scrollTrigger:{trigger:group,start:'top 82%',once:true}});
+    });
+  }
   gsap.to('.hero-brand-glow',{y:34,scale:1.08,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
   gsap.to('.hero-key-atmosphere',{y:-22,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
   document.querySelectorAll('.stat strong').forEach((el)=>{
