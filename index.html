@@ -198,9 +198,11 @@ if(window.lucide?.createIcons){lucide.createIcons({attrs:{'stroke-width':1.8,'st
 const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* Motion: soft spring entrances, responsive button gestures and section transitions. */
 if(!reduce&&motion){
-  const {animate,inView,hover,press,animateView}=motion;
+  const {animate,inView,hover,press}=motion;
   if(inView){
-    document.querySelectorAll('.tile').forEach((tile,index)=>{
+    const tiles=[...document.querySelectorAll('.tile')];
+    tiles.forEach(tile=>{tile.style.opacity='0';});
+    tiles.forEach((tile,index)=>{
       inView(tile,()=>{
         animate(tile,{opacity:[0,1],y:[14,0],scale:[.99,1]},{
           type:'spring',stiffness:285,damping:27,mass:.72,delay:index*.045
@@ -220,8 +222,8 @@ if(!reduce&&motion){
       return ()=>animate(element,{scale:1},{type:'spring',stiffness:520,damping:32});
     });
   }
-  /* This site is one-page: its internal navigation gets a quick crossfade
-     where the browser supports View Transitions, with smooth-scroll fallback. */
+  /* The site is a single page: animate each destination section as navigation
+     scrolls to it, instead of snapshotting and moving the entire page. */
   document.addEventListener('click',(event)=>{
     const link=event.target.closest('a[href^="#"]');
     if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
@@ -229,21 +231,16 @@ if(!reduce&&motion){
     const target=document.getElementById(id);
     if(!target)return;
     event.preventDefault();
-    const update=()=>{
-      history.pushState(null,'','#'+encodeURIComponent(id));
-      target.scrollIntoView({behavior:'instant',block:'start'});
-    };
-    if(animateView&&document.startViewTransition){
-      try{animateView(update).new({opacity:1},{duration:.18});}
-      catch(error){target.scrollIntoView({behavior:'smooth',block:'start'});}
-    }else target.scrollIntoView({behavior:'smooth',block:'start'});
+    history.pushState(null,'','#'+encodeURIComponent(id));
+    target.scrollIntoView({behavior:'smooth',block:'start'});
+    animate(target,{opacity:[.84,1],y:[8,0]},{duration:.28,ease:'easeOut'});
   });
 }
 
 const reveals=document.querySelectorAll('.reveal');
 if(!reduce&&gsap&&ScrollTrigger){
   document.documentElement.classList.add('motion-ready');
-  gsap.utils.toArray('.reveal').forEach((el)=>{
+  gsap.utils.toArray('.reveal:not(.tile)').forEach((el)=>{
     gsap.fromTo(el,{autoAlpha:0,y:22},{autoAlpha:1,y:0,duration:.85,ease:'power2.out',clearProps:'transform',scrollTrigger:{trigger:el,start:'top 88%',once:true}});
   });
   if(!motion?.inView){
