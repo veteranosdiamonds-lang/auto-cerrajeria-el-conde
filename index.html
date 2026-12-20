@@ -174,13 +174,74 @@ html.motion-ready .reveal.in{opacity:1;transform:none}
 @media(max-width:640px){.nav{height:68px}.brand-logo{width:clamp(128px,36vw,158px);max-height:58px}.hero.hero-brand{height:calc(100svh - 68px);min-height:560px;max-height:820px;padding:18px 12px}.hero-brand-mark{width:100%;max-width:100%}.hero-brand-logo{width:100%;max-height:62svh}.hero-key-atmosphere{opacity:.17;filter:blur(19px)}}
 @media(max-width:380px){.hero.hero-brand{min-height:530px}.hero-brand-logo{max-height:56svh}}
 @media(prefers-reduced-motion:reduce){.hero-brand-mark,.hero-key-atmosphere,.hero-brand-glow{animation:none!important}.hero-brand-logo{animation:none!important}}
+
+/* EL CONDE — force visible centered brand hero on mobile and desktop */
+.hero.hero-brand{
+  height: min(82svh, 900px) !important;
+  min-height: 570px !important;
+  max-height: 900px !important;
+  padding: 24px 14px !important;
+  display: grid !important;
+  place-items: center !important;
+  overflow: hidden !important;
+}
+.hero-brand-stage{
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  position: relative !important;
+  z-index: 2 !important;
+}
+.hero-brand-mark{
+  width: min(96vw, 1240px) !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform-style: preserve-3d;
+  animation: elCondeHeroFloat 8s ease-in-out infinite !important;
+}
+.hero-brand-logo{
+  display: block !important;
+  position: relative !important;
+  inset: auto !important;
+  width: min(96vw, 1240px) !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: min(68svh, 690px) !important;
+  aspect-ratio: 1209 / 514;
+  object-fit: contain !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  filter: drop-shadow(0 18px 34px rgba(0,0,0,.48)) drop-shadow(0 0 26px rgba(222,183,105,.2)) !important;
+  transform: translateZ(0) !important;
+  animation: none !important;
+}
+@keyframes elCondeHeroFloat{
+  0%,100%{transform:perspective(1200px) rotateY(-3deg) translate3d(0,0,0)}
+  50%{transform:perspective(1200px) rotateY(3deg) translate3d(0,-9px,12px)}
+}
+@media(max-width:640px){
+  .hero.hero-brand{height:calc(78svh - 68px)!important;min-height:480px!important;max-height:680px!important;padding:16px 10px!important}
+  .hero-brand-mark{width:100%!important}
+  .hero-brand-logo{width:100%!important;max-height:58svh!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-brand-mark{animation:none!important;transform:none!important}
+}
+
 </style>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <div class="ambient" aria-hidden="true"></div>
 <header class="topbar"><div class="container nav">
-<a class="brand" href="#inicio" aria-label="Auto Cerrajería El Conde, inicio"><img class="brand-logo" src="/logo.svg" alt="Auto Cerrajería El Conde"></a>
+<a class="brand" href="#inicio" aria-label="Auto Cerrajería El Conde, inicio"><img class="brand-logo" src="/logo.svg?v=hero-final" alt="Auto Cerrajería El Conde"></a>
 <nav class="navlinks" aria-label="Navegación principal"><a href="#servicios">Servicios</a><a href="#experiencia">Experiencia</a><a href="#ubicacion">Ubicación</a></nav>
 <a class="btn primary" href="#contacto">Contactar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </div></header>
