@@ -1,42 +1,43 @@
 # Auto Cerrajería El Conde — Design System
 
 ## Product truth
-A local locksmith in Los Palos Grandes, Caracas. The site must communicate trust, craft, rapid help, and a real neighborhood business. Preserve the business's original logo artwork and all existing service/contact copy.
+A local locksmith in Los Palos Grandes, Caracas. The site must communicate trust, craft, rapid help, and a real neighborhood business. Preserve the original logo artwork and every existing visible text string.
 
-## Visual direction: Taller de metal fino
-A restrained, tactile identity inspired by locksmith tools, machined brass, blackened steel, and the precision of a key cut. It should feel like a carefully made local specialist, not a generic SaaS landing page.
+## Visual direction
+A restrained, tactile identity inspired by machined brass, blackened steel, and the precision of a key cut. It should feel like a carefully art-directed local specialist, not a generic SaaS landing page.
 
 ## Tokens
-- Carbon: #090908 — primary canvas.
-- Blackened steel: #151512 — secondary canvas.
-- Antique brass: #B88D45 — primary metal.
-- Warm gold: #E5C47D — highlight.
-- Ivory: #F2EBDD — primary text.
-- Ash: #A9A49A — secondary text.
-- Hairline: rgba(229,196,125,.18) — separators only when they clarify structure.
+- Warm carbon: #0b0b0a — primary canvas.
+- Dark steel: #13120f — secondary surface.
+- Antique gold: #c9a45e — accent.
+- Pale gold: #ead39c — highlight and primary action.
+- Warm ivory: #f4f0e7 — primary text.
+- Warm gray: #b0aa9e — secondary text.
+- Hairline: rgba(236,220,185,.18) — separators only when they clarify structure.
 
 ## Typography
-- Manrope: display and navigation; confident, compact, precise.
-- DM Sans: paragraphs, forms, utility labels; highly readable.
-- Avoid all-caps micro-labels as decoration. Reserve uppercase for the business wordmark and short factual labels.
+- Barlow Condensed: display headings and short service titles; strong, signage-like hierarchy.
+- IBM Plex Sans: body copy, navigation, utility labels, and controls.
+- The original logo is an image asset. Never recreate its lettering with a font or alter its proportions.
 
 ## Layout
-- Hero: full-bleed, near-viewport-height opening. Original logo image is the only visible brand lockup. Center it on both axes. No card, border, pill, or container chrome around the logo.
-- Content: generous vertical rhythm, asymmetrical editorial layouts where useful, no nested cards.
-- Mobile: one-column flow, logo width constrained to viewport, no horizontal overflow, controls at least 44px high.
-- Navigation: simple and functional; business identity stays recognizable.
+- Hero: full-width, near-viewport-height opening. Keep the original logo front-facing, centered on both axes, and free of surrounding cards or frames.
+- Services: open editorial entries with fine separators; no nested cards or icon tiles.
+- Experience: three clean metric columns separated by hairlines, not a card container.
+- Gallery: immersive photographic panels with minimal chrome.
+- Contact/location: two clear editorial columns, not glass panels.
+- Mobile: one-column flow, logo constrained to viewport width, no horizontal overflow, touch targets at least 44px high.
 
 ## Motion
-- One orchestrated logo reveal on load, then a very slow, low-amplitude float/tilt.
-- A soft, blurred locksmith-key visual may drift behind the identity; it must never compete with the logo.
-- Use CSS transforms and opacity only for ambient motion. Respect prefers-reduced-motion. No continuous high-cost WebGL or scroll hijacking.
-- Buttons respond quickly and quietly; no magnetic motion on touch devices.
+- Keep motion restrained and purposeful. The logo may float vertically by a few pixels but must never rotate or appear skewed.
+- Use transforms and opacity for ambient motion; respect prefers-reduced-motion.
+- Contact information and primary actions must be immediately available and never depend on animation.
 
 ## Icons
-Use consistent 1.75px-stroke Lucide-style SVGs, warm gold only for active/important actions. Never use emoji as interface icons.
+Use one consistent 1.7–1.8px stroke family. Keep icons unboxed; gold is an accent, not a decorative tile fill.
 
 ## Quality bar
-- Keep all factual copy and existing contact details unchanged.
+- Keep all factual copy and contact details unchanged.
 - Preserve the administration panel and code access.
-- Keyboard-visible focus, semantic headings, useful alt text, responsive layout, reduced-motion support.
-- No purple gradients, generic card stacks, decorative borders around the hero logo, or animations that delay access to contact information.
+- Maintain visible keyboard focus, semantic headings, useful alt text, responsive layouts, and reduced-motion support.
+- Avoid purple/blue gradients, generic card stacks, glassmorphism, pill-shaped-everything, excessive glow, and generic typography.
