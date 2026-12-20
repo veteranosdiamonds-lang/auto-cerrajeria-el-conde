@@ -373,6 +373,100 @@ html.motion-ready .reveal.in{opacity:1;transform:none}
   .hero-brand-logo{width:100% !important}
 }
 
+
+/* FINAL QUALITY PASS — keep the original logo perfectly front-facing */
+.hero.hero-brand{
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) !important;
+  place-items:center !important;
+  justify-items:center !important;
+  align-items:center !important;
+  width:100% !important;
+  max-width:none !important;
+  margin:0 !important;
+  padding:clamp(22px,4vw,48px) 16px !important;
+  overflow:hidden !important;
+}
+.hero-brand-stage{
+  width:100% !important;
+  max-width:100% !important;
+  min-width:0 !important;
+  height:100% !important;
+  margin:0 auto !important;
+  padding:0 !important;
+  display:grid !important;
+  place-items:center !important;
+  justify-self:center !important;
+  perspective:none !important;
+  transform:none !important;
+}
+.hero-brand-mark{
+  width:min(94vw,1160px) !important;
+  max-width:100% !important;
+  min-width:0 !important;
+  margin:0 auto !important;
+  padding:0 !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:clamp(14px,2.2vh,24px) !important;
+  left:auto !important;
+  right:auto !important;
+  transform:none !important;
+  transform-style:flat !important;
+  animation:condeStraightFloat 7s ease-in-out infinite !important;
+  will-change:transform;
+}
+.hero-brand-logo{
+  display:block !important;
+  position:relative !important;
+  inset:auto !important;
+  width:100% !important;
+  max-width:1160px !important;
+  height:auto !important;
+  max-height:min(58svh,590px) !important;
+  margin:0 auto !important;
+  padding:0 !important;
+  object-fit:contain !important;
+  object-position:center center !important;
+  aspect-ratio:1209 / 514;
+  transform:none !important;
+  animation:none !important;
+  filter:drop-shadow(0 18px 32px rgba(0,0,0,.52)) drop-shadow(0 0 24px rgba(222,183,105,.2)) !important;
+}
+.hero-brand-caption{
+  width:100%;
+  margin:0 auto;
+  align-items:center !important;
+  text-align:center !important;
+}
+@keyframes condeStraightFloat{
+  0%,100%{transform:translate3d(0,0,0)}
+  50%{transform:translate3d(0,-8px,0)}
+}
+@media(max-width:640px){
+  .hero.hero-brand{
+    min-height:calc(100svh - 68px) !important;
+    height:auto !important;
+    max-height:none !important;
+    padding:24px 14px !important;
+  }
+  .hero-brand-stage{width:100% !important}
+  .hero-brand-mark{width:100% !important;max-width:100% !important;gap:16px !important}
+  .hero-brand-logo{
+    width:100% !important;
+    max-width:100% !important;
+    max-height:46svh !important;
+  }
+  .hero-brand-caption span{font-size:clamp(14px,4vw,19px) !important}
+  .hero-brand-caption strong{font-size:clamp(30px,8.5vw,42px) !important;letter-spacing:.14em !important}
+  .hero-brand-caption small{font-size:8px !important;letter-spacing:.12em !important}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-brand-mark{animation:none !important;transform:none !important}
+}
+
 </style>
 </head>
 <body>
