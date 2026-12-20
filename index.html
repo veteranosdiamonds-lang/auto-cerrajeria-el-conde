@@ -235,6 +235,100 @@ html.motion-ready .reveal.in{opacity:1;transform:none}
   .hero-brand-mark{animation:none!important;transform:none!important}
 }
 
+
+/* EL CONDE — hero 3D identity refinement */
+.hero.hero-brand{
+  min-height: min(820px, calc(100svh - 68px)) !important;
+  height: min(820px, calc(100svh - 68px)) !important;
+  background:
+    radial-gradient(ellipse at 50% 44%, rgba(245,211,139,.23), transparent 34%),
+    radial-gradient(ellipse at 50% 82%, rgba(143,99,34,.17), transparent 42%),
+    linear-gradient(135deg,#100e0a 0%,#21190e 48%,#090908 100%) !important;
+}
+.hero-brand-stage{perspective:1800px !important}
+.hero-brand-mark{
+  position:relative !important;
+  isolation:isolate;
+  width:min(96vw,1280px) !important;
+  gap:clamp(14px,2.5vh,26px);
+  animation:condeLogoTurn 12s cubic-bezier(.45,0,.55,1) infinite !important;
+}
+.hero-brand-mark:before,
+.hero-brand-mark:after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  left:50%;top:42%;
+  width:min(76vw,900px);
+  aspect-ratio:1;
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+.hero-brand-mark:before{
+  border:1px solid rgba(241,211,151,.32);
+  box-shadow:0 0 34px rgba(216,180,106,.13),inset 0 0 34px rgba(216,180,106,.07);
+  background:conic-gradient(from 25deg,transparent 0 68%,rgba(244,218,164,.44) 76%,transparent 83% 100%);
+  animation:condeOrbit 22s linear infinite;
+}
+.hero-brand-mark:after{
+  width:min(88vw,1040px);
+  background:radial-gradient(circle,rgba(232,192,112,.17),rgba(216,180,106,.055) 42%,transparent 70%);
+  filter:blur(24px);
+  animation:condePulse 6s ease-in-out infinite alternate;
+}
+.hero-brand-logo{
+  width:min(96vw,1240px) !important;
+  max-height:min(56svh,570px) !important;
+  filter:drop-shadow(0 24px 42px rgba(0,0,0,.64)) drop-shadow(0 0 34px rgba(231,190,108,.32)) !important;
+}
+.hero-brand-caption{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:3px;
+  text-align:center;
+  position:relative;
+  z-index:3;
+  text-shadow:0 4px 24px rgba(0,0,0,.8);
+}
+.hero-brand-caption span{
+  color:#f4ead4;
+  font:600 clamp(15px,2vw,23px)/1.2 'Manrope',sans-serif;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+}
+.hero-brand-caption strong{
+  color:#e8c87e;
+  font:800 clamp(32px,5vw,58px)/1.05 'Manrope',sans-serif;
+  letter-spacing:.22em;
+  text-shadow:0 0 28px rgba(216,180,106,.24);
+}
+.hero-brand-caption small{
+  margin-top:9px;
+  color:rgba(245,231,203,.78);
+  font:700 clamp(8px,1vw,10px)/1.5 'DM Sans',sans-serif;
+  letter-spacing:.22em;
+}
+@keyframes condeLogoTurn{
+  0%,100%{transform:perspective(1500px) rotateY(-5deg) rotateX(2deg) translate3d(0,0,0)}
+  50%{transform:perspective(1500px) rotateY(5deg) rotateX(-1deg) translate3d(0,-12px,22px)}
+}
+@keyframes condeOrbit{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes condePulse{from{opacity:.5;transform:translate(-50%,-50%) scale(.9)}to{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
+@media(max-width:640px){
+  .hero.hero-brand{height:auto !important;min-height:calc(100svh - 68px) !important;max-height:none !important;padding:28px 12px !important}
+  .hero-brand-mark{width:100% !important;gap:16px}
+  .hero-brand-logo{width:100% !important;max-height:44svh !important}
+  .hero-brand-mark:before{width:86vw}
+  .hero-brand-mark:after{width:96vw}
+  .hero-brand-caption strong{font-size:clamp(30px,9vw,42px);letter-spacing:.16em}
+  .hero-brand-caption small{font-size:8px;letter-spacing:.13em;max-width:90vw}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-brand-mark,.hero-brand-mark:before,.hero-brand-mark:after{animation:none !important}
+}
+
 </style>
 </head>
 <body>
@@ -258,7 +352,12 @@ html.motion-ready .reveal.in{opacity:1;transform:none}
   <div class="hero-brand-stage">
     <div class="hero-brand-mark">
       <h1 class="sr-only">Auto Cerrajería El Conde</h1>
-      <img class="hero-brand-logo" src="/logo.svg" alt="Logotipo original de Auto Cerrajería El Conde">
+      <img class="hero-brand-logo" src="/logo.svg?v=conde-3d" alt="Logotipo original de Auto Cerrajería El Conde">
+      <div class="hero-brand-caption" aria-label="Auto Cerrajería El Conde, atención 24 horas en Caracas">
+        <span>Auto Cerrajería</span>
+        <strong>EL CONDE</strong>
+        <small>ATENCIÓN 24 HORAS · LOS PALOS GRANDES · CARACAS</small>
+      </div>
     </div>
   </div>
 </section>
