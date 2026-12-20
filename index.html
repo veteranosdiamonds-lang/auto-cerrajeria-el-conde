@@ -34,6 +34,39 @@
 @media(max-width:360px){:root{--page:calc(100% - 28px)}.brand-logo{width:128px}.nav .btn{min-height:39px;padding:0 11px;font-size:11px}.hero.hero-brand{padding-inline:14px}.hero-brand-caption small{font-size:7px}.hero-actions .btn{font-size:11px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.hero-brand-mark{animation:none!important}.hero-reactbits-bg{display:none!important}.hero-copy h2 .rb-letter{opacity:1;transform:none;filter:none;animation:none;will-change:auto}.journey.webgl-ready{height:auto}.journey-pin{height:auto;min-height:100svh;position:relative}.journey-copy{position:relative;inset:auto;display:grid;gap:22px;padding:160px 24px 30px}.stop{position:relative;left:auto;bottom:auto;width:100%;opacity:1;transform:none}.journey-progress{display:none}}
 
+
+/* Magic UI-inspired service bento + marquee, adapted to the existing static site */
+.marquee{position:relative;overflow:hidden;border-block:1px solid var(--rule);background:linear-gradient(90deg,#100f0c,#191610 50%,#100f0c);isolation:isolate}
+.marquee:before,.marquee:after{content:"";position:absolute;z-index:2;top:0;bottom:0;width:clamp(28px,7vw,100px);pointer-events:none}
+.marquee:before{left:0;background:linear-gradient(90deg,#100f0c,transparent)}
+.marquee:after{right:0;background:linear-gradient(270deg,#100f0c,transparent)}
+.marquee-track{display:flex;align-items:center;width:max-content;min-width:100%;padding:0;animation:conde-marquee 34s linear infinite;will-change:transform}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-group{display:flex;align-items:center;flex:none;gap:clamp(30px,5vw,70px);padding:17px clamp(18px,3vw,42px)}
+.marquee-item{display:inline-flex;align-items:center;gap:12px;white-space:nowrap;color:#d7c9ad;font:600 12px var(--display);letter-spacing:.1em;text-transform:uppercase}
+.marquee-item .lucide{width:18px;height:18px;color:var(--brass-light);stroke-width:1.7;filter:drop-shadow(0 0 7px rgba(184,141,75,.22))}
+@keyframes conde-marquee{to{transform:translateX(-50%)}}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;border:0}
+.tile,.tile:nth-child(n){grid-column:span 4;min-height:242px;padding:29px 30px 28px;border:1px solid rgba(231,209,160,.15);border-radius:5px;background:linear-gradient(145deg,rgba(37,33,25,.94),rgba(17,16,13,.98) 70%);box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 12px 34px rgba(0,0,0,.15);backdrop-filter:blur(8px);transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s ease,box-shadow .35s ease,background .35s ease}
+.tile:nth-child(1),.tile:nth-child(2){grid-column:span 6;min-height:258px}
+.tile:nth-child(2){padding-left:30px;border-left:1px solid rgba(231,209,160,.15)}
+.tile:nth-child(4),.tile:nth-child(5){padding-left:30px;border-left:1px solid rgba(231,209,160,.15)}
+.tile:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.62;background:radial-gradient(circle at 94% 5%,rgba(184,141,75,.16),transparent 38%),linear-gradient(120deg,rgba(255,255,255,.025),transparent 42%);transition:opacity .35s ease}
+.tile:after{content:"";position:absolute;left:0;right:0;top:0;height:1px;opacity:.45;background:linear-gradient(90deg,transparent,rgba(231,209,160,.55),transparent)}
+.tile:hover{transform:translateY(-5px);border-color:rgba(231,209,160,.42);background:linear-gradient(145deg,rgba(48,41,29,.98),rgba(20,18,14,.99));box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 20px 44px rgba(0,0,0,.28),0 0 26px rgba(184,141,75,.07)}
+.tile:hover:before{opacity:1}
+.tile .tile-no,.tile h3,.tile p,.tile-icon,.tile-stat{position:relative;z-index:1}
+.tile .tile-no{font-size:10px;letter-spacing:.12em;color:var(--brass-light)}
+.tile h3{max-width:430px;margin:26px 0 10px;font-size:clamp(27px,2.6vw,37px)}
+.tile p{max-width:430px;font-size:13px;line-height:1.8;color:#bdb4a4}
+.tile-icon{top:26px;right:26px;width:42px;height:42px;border:1px solid rgba(231,209,160,.25);border-radius:50%;background:rgba(184,141,75,.08);box-shadow:0 0 22px rgba(184,141,75,.08)}
+.tile-icon .lucide{width:20px;height:20px;stroke-width:1.7}
+.tile-stat{margin-top:20px}
+.tile-stat small{display:block;margin-top:5px}
+@media(max-width:900px){.bento{gap:11px}.tile,.tile:nth-child(n){grid-column:span 6;min-height:226px;padding:25px 24px}.tile:nth-child(1),.tile:nth-child(2){grid-column:span 6;min-height:240px}.tile:nth-child(5){grid-column:span 12}.tile-icon{right:22px;top:22px}}
+@media(max-width:640px){.marquee-group{gap:25px;padding:14px 18px}.marquee-item{font-size:11px;gap:9px}.marquee-item .lucide{width:16px;height:16px}.bento{grid-template-columns:1fr;gap:10px}.tile,.tile:nth-child(n),.tile:nth-child(1),.tile:nth-child(2),.tile:nth-child(5){grid-column:1;min-height:190px;padding:23px 22px}.tile h3{margin:24px 0 8px;font-size:30px}.tile-icon{right:19px;top:18px;width:38px;height:38px}.tile-stat{margin-top:12px}}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:none!important;transform:none!important}.tile,.tile:before{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -76,8 +109,22 @@
     </div>
   </div>
 </section>
-<div class="marquee" aria-label="Áreas de servicio"><div class="marquee-track" aria-hidden="true">
-<span>Residencial</span><i></i><span>Comercial</span><i></i><span>Automotriz</span><i></i><span>Atención 24 horas</span><i></i><span>Los Palos Grandes</span><i></i><span>Residencial</span><i></i><span>Comercial</span><i></i><span>Automotriz</span><i></i><span>Atención 24 horas</span><i></i><span>Los Palos Grandes</span><i></i>
+<div class="marquee" aria-label="Áreas de servicio de Auto Cerrajería El Conde">
+<div class="marquee-track">
+<div class="marquee-group">
+<span class="marquee-item"><i data-lucide="house" aria-hidden="true"></i> Residencial</span>
+<span class="marquee-item"><i data-lucide="building-2" aria-hidden="true"></i> Comercial</span>
+<span class="marquee-item"><i data-lucide="car-front" aria-hidden="true"></i> Automotriz</span>
+<span class="marquee-item"><i data-lucide="clock-3" aria-hidden="true"></i> Atención 24 horas</span>
+<span class="marquee-item"><i data-lucide="map-pin" aria-hidden="true"></i> Los Palos Grandes</span>
+</div>
+<div class="marquee-group" aria-hidden="true">
+<span class="marquee-item"><i data-lucide="house"></i> Residencial</span>
+<span class="marquee-item"><i data-lucide="building-2"></i> Comercial</span>
+<span class="marquee-item"><i data-lucide="car-front"></i> Automotriz</span>
+<span class="marquee-item"><i data-lucide="clock-3"></i> Atención 24 horas</span>
+<span class="marquee-item"><i data-lucide="map-pin"></i> Los Palos Grandes</span>
+</div>
 </div></div>
 <section class="container section" id="servicios">
 <div class="section-head reveal"><div class="intro"><span class="kicker">Servicios</span><h2>Una solución para cada acceso.</h2></div><p>Atención en tres áreas principales, con orientación directa para encontrar la solución que necesitas.</p></div>
