@@ -49,7 +49,7 @@ h1,h2,h3{font-family:var(--display);line-height:1.08;letter-spacing:-.055em;marg
 h1{font-size:clamp(48px,6.1vw,88px);font-weight:800;max-width:760px;margin:24px 0}
 .accent-text{color:var(--accent2)}
 .hero-copy p{max-width:520px;color:#c0bcb4;font-size:17px;line-height:1.8;margin:0}
-.hero-action{margin-top:32px}
+.hero-action{margin-top:32px;position:relative;isolation:isolate}.hero-action:before{content:'';position:absolute;z-index:-1;left:-18px;top:-14px;width:calc(100% + 36px);height:calc(100% + 28px);border-radius:999px;background:conic-gradient(from 0deg,transparent 0 18%,rgba(216,180,106,.08) 26%,rgba(255,244,215,.48) 34%,rgba(216,180,106,.18) 44%,transparent 58% 100%);filter:blur(16px);opacity:.72;animation:liquidFlow 9s linear infinite;pointer-events:none}@keyframes liquidFlow{to{transform:rotate(360deg)}}
 .hero-note{display:flex;align-items:center;gap:24px;margin-top:40px;color:var(--muted);font-size:12px;font-weight:700}
 .hero-note strong{font:800 20px var(--display);color:var(--accent2);display:block}
 .hero-note span{display:block}
@@ -274,7 +274,7 @@ if(renderer&&!reduce){
    .to(camera.position,{x:-1.5,y:-.2,z:6.5,duration:1,ease:'none'},1)
    .to(lockGroup.rotation,{y:Math.PI*2.7,x:.12,duration:1,ease:'none'},2)
    .to(camera.position,{x:0,y:.1,z:5.8,duration:1,ease:'none'},2)
-   .to('.journey-pin',{backgroundColor:'#100d08',duration:1},1.4);
+   .to('.journey-pin',{backgroundColor:'#171208',duration:1,ease:'none'},.55)\n   .to('.journey-pin',{backgroundColor:'#0b0b0b',duration:1,ease:'none'},1.55)\n   .to('.journey-pin',{backgroundColor:'#1a160e',duration:1,ease:'none'},2.55);
  tl.eventCallback('onUpdate',()=>{targetRot=lockGroup.rotation.y;targetTilt=lockGroup.rotation.x});
 }else if(renderer){renderer.setAnimationLoop(()=>{renderer.render(scene,camera)});document.querySelectorAll('.stop').forEach((el,i)=>el.classList.toggle('active',i===0));}
 document.addEventListener('visibilitychange',()=>{if(renderer&&document.hidden)renderer.setAnimationLoop(null);else if(renderer)renderer.setAnimationLoop((time)=>{lockGroup.rotation.y+=(targetRot-lockGroup.rotation.y)*.035;lockGroup.rotation.x+=(targetTilt-lockGroup.rotation.x)*.035;particles.rotation.y=time*.00005;renderer.render(scene,camera)})});
