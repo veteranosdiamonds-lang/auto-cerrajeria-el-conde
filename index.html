@@ -338,6 +338,25 @@ body{background:radial-gradient(ellipse at 50% 0%,rgba(178,129,48,.12),transpare
  .nav .btn svg{width:14px;height:14px}
 }
 
+
+/* React Bits-inspired hero motion: Split Text + restrained particle field */
+.hero.hero-brand{isolation:isolate}
+.hero-reactbits-bg{position:absolute;inset:0;z-index:0;width:100%;height:100%;display:block;pointer-events:none;opacity:.58;mix-blend-mode:screen}
+.hero-brand-stage{z-index:2}
+.hero-brand-glow{z-index:1;opacity:.8}
+.hero-copy h2{perspective:700px;overflow:visible}
+.hero-copy h2 .rb-letter{display:inline-block;white-space:pre;opacity:0;transform:translate3d(0,15px,0) rotateX(-48deg);filter:blur(5px);transform-origin:50% 100%;animation:rbLetterIn .72s cubic-bezier(.2,.75,.2,1) forwards;animation-delay:calc(var(--rb-i,0)*24ms + 120ms);will-change:transform,opacity,filter}
+.hero-copy h2 .rb-word{display:inline-block;white-space:nowrap}
+@keyframes rbLetterIn{to{opacity:1;transform:translate3d(0,0,0) rotateX(0);filter:blur(0)}}
+@media(max-width:640px){
+ .hero-reactbits-bg{opacity:.42}
+ .hero-copy h2 .rb-letter{animation-duration:.58s;animation-delay:calc(var(--rb-i,0)*17ms + 80ms)}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-reactbits-bg{display:none}
+ .hero-copy h2 .rb-letter{opacity:1;transform:none;filter:none;animation:none;will-change:auto}
+}
+
 </style>
 </head>
 <body>
@@ -358,6 +377,7 @@ body{background:radial-gradient(ellipse at 50% 0%,rgba(178,129,48,.12),transpare
     </svg>
   </div>
   <div class="hero-brand-glow" aria-hidden="true"></div>
+  <canvas class="hero-reactbits-bg" id="heroReactBitsBg" aria-hidden="true"></canvas>
   <div class="hero-brand-stage">
     <div class="hero-brand-mark">
       <h1 class="sr-only">Auto Cerrajería El Conde</h1>
@@ -494,6 +514,86 @@ if(renderer&&!reduce&&gsap&&ScrollTrigger){
  tl.eventCallback('onUpdate',()=>{targetRot=lockGroup.rotation.y;targetTilt=lockGroup.rotation.x});
 }else if(renderer){renderer.setAnimationLoop(()=>{renderer.render(scene,camera)});document.querySelectorAll('.stop').forEach((el,i)=>el.classList.toggle('active',i===0));}
 document.addEventListener('visibilitychange',()=>{if(renderer&&document.hidden)renderer.setAnimationLoop(null);else if(renderer)renderer.setAnimationLoop((time)=>{lockGroup.rotation.y+=(targetRot-lockGroup.rotation.y)*.035;lockGroup.rotation.x+=(targetTilt-lockGroup.rotation.x)*.035;particles.rotation.y=time*.00005;renderer.render(scene,camera)})});
+
+/* Split Text reveal and low-noise gold particle backdrop, adapted for this static HTML site. */
+const rbHeading=document.querySelector('.hero-copy h2');
+if(rbHeading&&!rbHeading.dataset.splitReady){
+  const original=rbHeading.textContent.trim();
+  rbHeading.setAttribute('aria-label',original);
+  rbHeading.textContent='';
+  rbHeading.setAttribute('aria-hidden','true');
+  let letterIndex=0;
+  original.split(/(\s+)/).forEach(part=>{
+    if(/^\s+$/.test(part)){rbHeading.append(document.createTextNode(part));return;}
+    const word=document.createElement('span');word.className='rb-word';
+    [...part].forEach(char=>{
+      const span=document.createElement('span');span.className='rb-letter';span.textContent=char;span.style.setProperty('--rb-i',letterIndex++);span.setAttribute('aria-hidden','true');word.append(span);
+    });
+    rbHeading.append(word);
+  });
+  rbHeading.dataset.splitReady='true';
+  rbHeading.removeAttribute('aria-hidden');
+}
+const rbCanvas=document.getElementById('heroReactBitsBg');
+if(rbCanvas&&!reduce){
+  const ctx=rbCanvas.getContext('2d',{alpha:true});
+  if(ctx){
+    let rbW=0,rbH=0,rbDpr=1,rbFrame=0,rbVisible=true,rbLast=0,rbParticles=[];
+    const rbResize=()=>{
+      const rect=rbCanvas.getBoundingClientRect();rbW=Math.max(1,rect.width);rbH=Math.max(1,rect.height);
+      rbDpr=Math.min(window.devicePixelRatio||1,1.5);
+      rbCanvas.width=Math.round(rbW*rbDpr);rbCanvas.height=Math.round(rbH*rbDpr);
+      ctx.setTransform(rbDpr,0,0,rbDpr,0,0);
+      const count=window.innerWidth<640?14:28;
+      rbParticles=Array.from({length:count},(_,i)=>({x:Math.random()*rbW,y:Math.random()*rbH,r:.45+Math.random()*.9,v:.08+Math.random()*.18,a:.12+Math.random()*.22,phase:Math.random()*Math.PI*2}));
+      rbDraw(0);
+    };
+    const rbDraw=(time)=>{
+      if(!ctx)return;
+      ctx.clearRect(0,0,rbW,rbH);
+      const glow=ctx.createRadialGradient(rbW*.5,rbH*.48,0,rbW*.5,rbH*.48,Math.max(rbW,rbH)*.56);
+      glow.addColorStop(0,'rgba(210,170,94,.055)');glow.addColorStop(1,'rgba(210,170,94,0)');
+      ctx.fillStyle=glow;ctx.fillRect(0,0,rbW,rbH);
+      const t=time*.00018;
+      rbParticles.forEach(p=>{
+        const drift=Math.sin(t+p.phase)*7;
+        const y=(p.y-time*p.v*.012+rbH)%(rbH+24)-12;
+        const x=p.x+drift;
+        ctx.beginPath();ctx.arc(x,y,p.r,0,Math.PI*2);
+        ctx.fillStyle='rgba(232,199,132,'+p.a+')';ctx.fill();
+      });
+      ctx.save();ctx.translate(rbW*.5,rbH*.52);ctx.rotate(-.12);
+      for(let i=0;i<3;i++){
+        ctx.beginPath();ctx.ellipse(0,0,rbW*(.28+i*.055),rbH*(.16+i*.035),0,Math.PI*1.08,Math.PI*1.92);
+        ctx.strokeStyle='rgba(210,170,94,'+(0.045-i*.009)+')';ctx.lineWidth=1;ctx.stroke();
+      }
+      ctx.restore();
+    };
+    const rbLoop=(time)=>{
+      rbFrame=0;
+      if(!rbVisible||document.hidden)return;
+      if(time-rbLast<38){rbFrame=requestAnimationFrame(rbLoop);return;}
+      rbLast=time;rbDraw(time);rbFrame=requestAnimationFrame(rbLoop);
+    };
+    rbResize();
+    if('ResizeObserver'in window)new ResizeObserver(rbResize).observe(rbCanvas.parentElement);
+    else window.addEventListener('resize',rbResize,{passive:true});
+    if('IntersectionObserver'in window){
+      const rbObserver=new IntersectionObserver(entries=>{
+        rbVisible=entries[0].isIntersecting;
+        if(rbVisible&&!rbFrame&&!document.hidden)rbFrame=requestAnimationFrame(rbLoop);
+        if(!rbVisible&&rbFrame){cancelAnimationFrame(rbFrame);rbFrame=0;}
+      },{threshold:0});
+      rbObserver.observe(rbCanvas);
+    }
+    document.addEventListener('visibilitychange',()=>{
+      if(document.hidden&&rbFrame){cancelAnimationFrame(rbFrame);rbFrame=0;}
+      else if(!document.hidden&&rbVisible&&!rbFrame)rbFrame=requestAnimationFrame(rbLoop);
+    });
+    if(rbVisible)rbFrame=requestAnimationFrame(rbLoop);
+  }
+}
+
 </script>
 </body>
 </html>
