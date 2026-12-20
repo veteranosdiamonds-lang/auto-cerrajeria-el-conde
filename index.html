@@ -140,7 +140,25 @@ if(gsap&&ScrollTrigger)gsap.registerPlugin(ScrollTrigger);
 document.getElementById('year').textContent=new Date().getFullYear();
 const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const reveals=document.querySelectorAll('.reveal');
-if('IntersectionObserver'in window&&!reduce){document.documentElement.classList.add('motion-ready');const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px 80px 0px'});reveals.forEach(el=>io.observe(el))}else reveals.forEach(el=>el.classList.add('in'));
+if(!reduce&&gsap&&ScrollTrigger){
+  document.documentElement.classList.add('motion-ready');
+  gsap.utils.toArray('.reveal').forEach((el)=>{
+    gsap.fromTo(el,{autoAlpha:0,y:22},{autoAlpha:1,y:0,duration:.85,ease:'power2.out',clearProps:'transform',scrollTrigger:{trigger:el,start:'top 88%',once:true}});
+  });
+  gsap.utils.toArray('.bento').forEach((group)=>{
+    gsap.fromTo(group.querySelectorAll('.tile'),{autoAlpha:0,y:18},{autoAlpha:1,y:0,duration:.7,stagger:.1,ease:'power2.out',scrollTrigger:{trigger:group,start:'top 82%',once:true}});
+  });
+  gsap.to('.hero-brand-glow',{y:34,scale:1.08,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+  gsap.to('.hero-key-atmosphere',{y:-22,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+  document.querySelectorAll('.stat strong').forEach((el)=>{
+    const finalText=el.textContent.trim(),match=finalText.match(/^(\\d+)(.*)$/);
+    if(!match)return;
+    const target=Number(match[1]),suffix=match[2],counter={value:0};
+    el.setAttribute('aria-label',finalText);
+    el.textContent='0'+suffix;
+    gsap.to(counter,{value:target,duration:1.35,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 88%',once:true},onUpdate:()=>{el.textContent=Math.round(counter.value)+suffix},onComplete:()=>{el.textContent=finalText}});
+  });
+}else reveals.forEach(el=>el.classList.add('in'));
 if(!reduce&&gsap&&ScrollTrigger){
   gsap.utils.toArray('.depth-card').forEach((card,i)=>{const img=card.querySelector('img');gsap.fromTo(img,{yPercent:-10,scale:1.18},{yPercent:10,scale:1.02,ease:'none',scrollTrigger:{trigger:card,start:'top bottom',end:'bottom top',scrub:1}});gsap.fromTo(card,{rotateY:i%2?5:-5,z:-90},{rotateY:0,z:0,ease:'none',scrollTrigger:{trigger:card,start:'top 90%',end:'center center',scrub:1}})});
   gsap.to('.hero-media video',{scale:1, yPercent:4,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
