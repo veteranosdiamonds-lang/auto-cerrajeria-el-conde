@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 112" role="img" aria-labelledby="title desc">
+<title id="title">Auto Cerrajería El Conde</title><desc id="desc">Emblema circular inspirado en las iniciales del logotipo original y nombre del negocio.</desc>
+<g fill="none" stroke="#d8b46a" stroke-width="10" stroke-linecap="square">
+<path d="M72 14A42 42 0 0 0 30 56a42 42 0 0 0 42 42"/>
+<path d="M91 14a42 42 0 0 1 42 42 42 42 0 0 1-42 42"/>
+<path d="M72 5v102"/>
+<path d="M17 56h24M101 56h24"/>
+</g>
+<path d="M72 34v44M58 56h28" stroke="#d8b46a" stroke-width="7" stroke-linecap="square"/>
+<text x="160" y="48" fill="#f5f3ee" font-family="Manrope,Arial,sans-serif" font-size="30" font-weight="600">Auto Cerrajería</text>
+<text x="160" y="88" fill="#d8b46a" font-family="Manrope,Arial,sans-serif" font-size="38" font-weight="800" letter-spacing="1">EL CONDE</text>
+</svg>
