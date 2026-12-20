@@ -274,7 +274,9 @@ if(renderer&&!reduce){
    .to(camera.position,{x:-1.5,y:-.2,z:6.5,duration:1,ease:'none'},1)
    .to(lockGroup.rotation,{y:Math.PI*2.7,x:.12,duration:1,ease:'none'},2)
    .to(camera.position,{x:0,y:.1,z:5.8,duration:1,ease:'none'},2)
-   .to('.journey-pin',{backgroundColor:'#171208',duration:1,ease:'none'},.55)\n   .to('.journey-pin',{backgroundColor:'#0b0b0b',duration:1,ease:'none'},1.55)\n   .to('.journey-pin',{backgroundColor:'#1a160e',duration:1,ease:'none'},2.55);
+   .to('.journey-pin',{backgroundColor:'#171208',duration:1,ease:'none'},.55)
+   .to('.journey-pin',{backgroundColor:'#0b0b0b',duration:1,ease:'none'},1.55)
+   .to('.journey-pin',{backgroundColor:'#1a160e',duration:1,ease:'none'},2.55);
  tl.eventCallback('onUpdate',()=>{targetRot=lockGroup.rotation.y;targetTilt=lockGroup.rotation.x});
 }else if(renderer){renderer.setAnimationLoop(()=>{renderer.render(scene,camera)});document.querySelectorAll('.stop').forEach((el,i)=>el.classList.toggle('active',i===0));}
 document.addEventListener('visibilitychange',()=>{if(renderer&&document.hidden)renderer.setAnimationLoop(null);else if(renderer)renderer.setAnimationLoop((time)=>{lockGroup.rotation.y+=(targetRot-lockGroup.rotation.y)*.035;lockGroup.rotation.x+=(targetTilt-lockGroup.rotation.x)*.035;particles.rotation.y=time*.00005;renderer.render(scene,camera)})});
