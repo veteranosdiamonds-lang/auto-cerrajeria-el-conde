@@ -158,8 +158,8 @@ html.motion-ready .reveal.in{opacity:1;transform:none}
 .hero-brand-glow{position:absolute;z-index:-1;width:min(90vw,900px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(221,184,105,.16),rgba(168,124,51,.055) 42%,transparent 70%);filter:blur(32px);animation:brandGlow 9s ease-in-out infinite alternate;pointer-events:none}
 .hero-brand-stage{position:relative;z-index:1;width:100%;height:100%;display:grid;place-items:center;perspective:1200px}
 .hero-brand-mark{width:min(94vw,980px);display:grid;place-items:center;transform-style:preserve-3d;animation:logoFloat 10s ease-in-out 1.35s infinite}
-.hero-brand-logo{display:block;width:100%;height:auto;max-height:52svh;object-fit:contain;filter:grayscale(.12) contrast(1.12) sepia(.08);clip-path:inset(0 100% 0 0);animation:logoReveal 1.45s cubic-bezier(.2,.72,.18,1) .12s forwards}
-.brand-logo{display:block;width:clamp(145px,18vw,205px);height:auto;max-height:64px;object-fit:contain;object-position:left center;filter:grayscale(.12) contrast(1.1) sepia(.08)}
+.hero-brand-logo{display:block;width:100%;height:auto;max-height:52svh;object-fit:contain;filter:drop-shadow(0 12px 34px rgba(216,180,106,.18));clip-path:inset(0 100% 0 0);animation:logoReveal 1.45s cubic-bezier(.2,.72,.18,1) .12s forwards}
+.brand-logo{display:block;width:clamp(145px,18vw,205px);height:auto;max-height:64px;object-fit:contain;object-position:left center;filter:drop-shadow(0 4px 14px rgba(216,180,106,.14))}
 @keyframes logoReveal{to{clip-path:inset(0 0 0 0)}}
 @keyframes logoFloat{0%,100%{transform:rotateX(0deg) rotateY(0deg) translateY(0)}50%{transform:rotateX(1.2deg) rotateY(-1.4deg) translateY(-7px)}}
 @keyframes keyDrift{from{transform:rotate(-13deg) translate3d(-1.5%,0,0) scale(1.08)}to{transform:rotate(-9deg) translate3d(1.5%,-1%,0) scale(1.12)}}
