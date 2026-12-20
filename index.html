@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.32/dist/lenis.css">
 <style>
 :root{color-scheme:dark;--carbon:#0b0b0a;--steel:#171612;--steel-raised:#211e17;--brass:#b88d4b;--brass-light:#e7d1a0;--ivory:#f4f0e7;--muted:#b5ad9e;--rule:rgba(231,209,160,.18);--display:"Barlow Condensed","Arial Narrow",sans-serif;--body:"IBM Plex Sans",Arial,sans-serif;--page:min(1320px,calc(100% - 72px))}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px;background:var(--carbon)}body{margin:0;overflow-x:hidden;background:var(--carbon);color:var(--ivory);font:400 16px/1.65 var(--body);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit}::selection{background:var(--brass-light);color:#17130c}.container{width:var(--page);margin-inline:auto}
@@ -67,6 +68,7 @@
 @media(max-width:640px){.marquee-group{gap:25px;padding:14px 18px}.marquee-item{font-size:11px;gap:9px}.marquee-item .lucide{width:16px;height:16px}.bento{grid-template-columns:1fr;gap:10px}.tile,.tile:nth-child(n),.tile:nth-child(1),.tile:nth-child(2),.tile:nth-child(5){grid-column:1;min-height:190px;padding:23px 22px}.tile h3{margin:24px 0 8px;font-size:30px}.tile-icon{right:19px;top:18px;width:38px;height:38px}.tile-stat{margin-top:12px}}
 @media(prefers-reduced-motion:reduce){.marquee-track{animation:none!important;transform:none!important}.tile,.tile:before{transition:none!important}}
 
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -192,10 +194,52 @@ try{
 try{THREE=await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js')}catch(e){console.warn('3D scene unavailable; using visual fallback.',e)}
 try{const m=await import('https://cdn.jsdelivr.net/npm/gsap@3.13.0/index.js');gsap=m.gsap||m.default}catch(e){console.warn('Scroll animation unavailable; using CSS fallback.',e)}
 try{const m=await import('https://cdn.jsdelivr.net/npm/gsap@3.13.0/ScrollTrigger.js');ScrollTrigger=m.ScrollTrigger||m.default}catch(e){console.warn('ScrollTrigger unavailable; using CSS fallback.',e)}
+let Lenis=null;
+try{const m=await import('https://cdn.jsdelivr.net/npm/lenis@1.3.32/+esm');Lenis=m.default||m.Lenis}catch(e){console.warn('Lenis unavailable; keeping native scrolling.',e)}
 if(gsap&&ScrollTrigger)gsap.registerPlugin(ScrollTrigger);
 document.getElementById('year').textContent=new Date().getFullYear();
 if(window.lucide?.createIcons){lucide.createIcons({attrs:{'stroke-width':1.8,'stroke-linecap':'round','stroke-linejoin':'round'}});}
-const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
+let reduce=motionPreference.matches;
+let lenis=null,lenisRaf=0,lenisTicker=null;
+function startLenis(){
+  if(reduce||!Lenis||lenis)return;
+  try{
+    lenis=new Lenis({
+      lerp:.085,
+      smoothWheel:true,
+      syncTouch:false,
+      anchors:true,
+      respectReducedMotion:true
+    });
+    if(gsap&&ScrollTrigger){
+      lenis.on('scroll',ScrollTrigger.update);
+      lenisTicker=(time)=>lenis?.raf(time*1000);
+      gsap.ticker.add(lenisTicker);
+      gsap.ticker.lagSmoothing(0);
+    }else{
+      const tick=(time)=>{if(!lenis)return;lenis.raf(time);lenisRaf=requestAnimationFrame(tick)};
+      lenisRaf=requestAnimationFrame(tick);
+    }
+    document.documentElement.classList.add('lenis-enabled');
+  }catch(error){
+    console.warn('Lenis could not start; using native scrolling.',error);
+    lenis?.destroy();lenis=null;
+  }
+}
+function stopLenis(){
+  if(lenisTicker&&gsap)gsap.ticker.remove(lenisTicker);
+  lenisTicker=null;
+  if(lenisRaf)cancelAnimationFrame(lenisRaf);
+  lenisRaf=0;
+  if(lenis){lenis.destroy();lenis=null;}
+  document.documentElement.classList.remove('lenis-enabled');
+}
+startLenis();
+motionPreference.addEventListener?.('change',(event)=>{
+  reduce=event.matches;
+  if(reduce)stopLenis();else startLenis();
+});
 /* Motion: soft spring entrances, responsive button gestures and section transitions. */
 if(!reduce&&motion){
   const {animate,inView,hover,press}=motion;
@@ -232,7 +276,7 @@ if(!reduce&&motion){
     if(!target)return;
     event.preventDefault();
     history.pushState(null,'','#'+encodeURIComponent(id));
-    target.scrollIntoView({behavior:'smooth',block:'start'});
+    if(lenis){const offset=-(parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0);lenis.scrollTo(target,{offset});}else target.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
     animate(target,{opacity:[.84,1],y:[8,0]},{duration:.28,ease:'easeOut'});
   });
 }
