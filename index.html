@@ -151,24 +151,29 @@ html.motion-ready .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}.logo-medallion{transform:none!important}}
 
 
-/* El Conde: identity-first opening, no frame or card around the supplied logo */
-.hero.hero-brand{width:100%;max-width:none;min-height:calc(100svh - 80px);height:calc(100svh - 80px);margin:0;padding:24px 18px;display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden;background:#080807}
-.hero-key-atmosphere{position:absolute;z-index:-2;inset:0;display:grid;place-items:center;pointer-events:none;opacity:.18;filter:blur(13px);transform:rotate(-13deg) scale(1.08);animation:keyDrift 24s ease-in-out infinite alternate}
-.hero-key-atmosphere svg{width:min(110vw,1120px);height:auto;overflow:visible}
-.hero-brand-glow{position:absolute;z-index:-1;width:min(90vw,900px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(221,184,105,.16),rgba(168,124,51,.055) 42%,transparent 70%);filter:blur(32px);animation:brandGlow 9s ease-in-out infinite alternate;pointer-events:none}
-.hero-brand-stage{position:relative;z-index:1;width:100%;height:100%;display:grid;place-items:center;perspective:1200px}
-.hero-brand-mark{width:min(94vw,980px);display:grid;place-items:center;transform-style:preserve-3d;animation:logoFloat 10s ease-in-out 1.35s infinite}
-.hero-brand-logo{display:block;width:100%;height:auto;max-height:52svh;object-fit:contain;filter:drop-shadow(0 12px 34px rgba(216,180,106,.18));clip-path:inset(0 100% 0 0);animation:logoReveal 1.45s cubic-bezier(.2,.72,.18,1) .12s forwards}
+/* EL CONDE — cinematic brand opening, edge-to-edge and responsive */
+.hero.hero-brand{width:100%;max-width:none;height:clamp(620px,calc(100svh - 76px),1040px);min-height:0;margin:0;padding:clamp(20px,4vw,54px);display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#302414 0%,#17130d 36%,#090908 76%);border:0}
+.hero.hero-brand:before{content:"";position:absolute;inset:0;z-index:-3;background:radial-gradient(ellipse at 50% 48%,rgba(224,184,103,.23),transparent 49%),linear-gradient(110deg,transparent 12%,rgba(222,183,105,.055) 48%,transparent 78%);pointer-events:none}
+.hero.hero-brand:after{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:20%;background:linear-gradient(180deg,transparent,rgba(8,8,7,.42));pointer-events:none}
+.hero-key-atmosphere{position:absolute;z-index:-2;inset:-15%;display:grid;place-items:center;pointer-events:none;opacity:.21;filter:blur(17px);transform:rotate(-13deg) scale(1.12);animation:keyDrift 30s ease-in-out infinite alternate}
+.hero-key-atmosphere svg{width:min(130vw,1500px);height:auto;overflow:visible;filter:drop-shadow(0 0 35px rgba(211,168,89,.24))}
+.hero-brand-glow{position:absolute;z-index:-1;width:min(100vw,1100px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(230,190,111,.22),rgba(168,124,51,.075) 42%,transparent 70%);filter:blur(38px);animation:brandGlow 12s ease-in-out infinite alternate;pointer-events:none}
+.hero-brand-stage{position:relative;z-index:1;width:100%;height:100%;display:grid;place-items:center;perspective:1600px}
+.hero-brand-mark{width:min(96vw,1240px);display:grid;place-items:center;transform-style:preserve-3d;animation:logoFloat 13s cubic-bezier(.45,0,.55,1) infinite}
+.hero-brand-logo{display:block;width:100%;height:auto;max-height:68svh;object-fit:contain;filter:drop-shadow(0 22px 50px rgba(0,0,0,.62)) drop-shadow(0 0 26px rgba(222,183,105,.20));transform:translateZ(34px);animation:logoReveal 1.15s cubic-bezier(.2,.72,.18,1) .08s both}
 .brand-logo{display:block;width:clamp(145px,18vw,205px);height:auto;max-height:64px;object-fit:contain;object-position:left center;filter:drop-shadow(0 4px 14px rgba(216,180,106,.14))}
-@keyframes logoReveal{to{clip-path:inset(0 0 0 0)}}
-@keyframes logoFloat{0%,100%{transform:rotateX(0deg) rotateY(0deg) translateY(0)}50%{transform:rotateX(1.2deg) rotateY(-1.4deg) translateY(-7px)}}
-@keyframes keyDrift{from{transform:rotate(-13deg) translate3d(-1.5%,0,0) scale(1.08)}to{transform:rotate(-9deg) translate3d(1.5%,-1%,0) scale(1.12)}}
-@keyframes brandGlow{from{transform:scale(.94);opacity:.65}to{transform:scale(1.08);opacity:1}}
+@keyframes logoReveal{from{opacity:0;transform:translateY(22px) translateZ(34px) scale(.96)}to{opacity:1;transform:translateY(0) translateZ(34px) scale(1)}}
+@keyframes logoFloat{0%,100%{transform:rotateX(0deg) rotateY(-2deg) translateY(0)}25%{transform:rotateX(2deg) rotateY(1deg) translateY(-7px)}50%{transform:rotateX(0deg) rotateY(3deg) translateY(-2px)}75%{transform:rotateX(-1.5deg) rotateY(0deg) translateY(5px)}}
+@keyframes keyDrift{from{transform:rotate(-13deg) translate3d(-1.5%,0,0) scale(1.12)}to{transform:rotate(-8deg) translate3d(1.5%,-1%,0) scale(1.18)}}
+@keyframes brandGlow{from{transform:scale(.92);opacity:.62}to{transform:scale(1.1);opacity:1}}
 .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+#inicio+.marquee{margin-top:0!important}
+#inicio+.marquee+.section{padding-top:clamp(56px,7vw,100px)}
 .depth-label span svg{width:18px;height:18px;display:block}
 .btn svg{stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:640px){.nav{height:68px}.brand-logo{width:clamp(128px,36vw,158px);max-height:58px}.hero.hero-brand{height:calc(100svh - 68px);min-height:calc(100svh - 68px);padding:18px 12px}.hero-brand-mark{width:94vw}.hero-brand-logo{max-height:46svh}.hero-key-atmosphere{opacity:.14;filter:blur(16px)}}
-@media(prefers-reduced-motion:reduce){.hero-brand-mark,.hero-key-atmosphere,.hero-brand-glow{animation:none!important}.hero-brand-logo{clip-path:none;animation:none!important}}
+@media(max-width:640px){.nav{height:68px}.brand-logo{width:clamp(128px,36vw,158px);max-height:58px}.hero.hero-brand{height:calc(100svh - 68px);min-height:560px;max-height:820px;padding:18px 12px}.hero-brand-mark{width:100%;max-width:100%}.hero-brand-logo{width:100%;max-height:54svh}.hero-key-atmosphere{opacity:.17;filter:blur(19px)}}
+@media(max-width:380px){.hero.hero-brand{min-height:530px}.hero-brand-logo{max-height:48svh}}
+@media(prefers-reduced-motion:reduce){.hero-brand-mark,.hero-key-atmosphere,.hero-brand-glow{animation:none!important}.hero-brand-logo{animation:none!important}}
 </style>
 </head>
 <body>
