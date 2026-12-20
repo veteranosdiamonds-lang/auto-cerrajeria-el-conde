@@ -159,11 +159,11 @@ html.motion-ready .reveal.in{opacity:1;transform:none}
 .hero-key-atmosphere svg{width:min(130vw,1500px);height:auto;overflow:visible;filter:drop-shadow(0 0 35px rgba(211,168,89,.24))}
 .hero-brand-glow{position:absolute;z-index:-1;width:min(100vw,1100px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(230,190,111,.22),rgba(168,124,51,.075) 42%,transparent 70%);filter:blur(38px);animation:brandGlow 12s ease-in-out infinite alternate;pointer-events:none}
 .hero-brand-stage{position:relative;z-index:1;width:100%;height:100%;display:grid;place-items:center;perspective:1600px}
-.hero-brand-mark{width:min(96vw,1240px);display:grid;place-items:center;transform-style:preserve-3d;animation:logoFloat 13s cubic-bezier(.45,0,.55,1) infinite}
-.hero-brand-logo{display:block;width:100%;height:auto;max-height:68svh;object-fit:contain;filter:drop-shadow(0 22px 50px rgba(0,0,0,.62)) drop-shadow(0 0 26px rgba(222,183,105,.20));transform:translateZ(34px);animation:logoReveal 1.15s cubic-bezier(.2,.72,.18,1) .08s both}
+.hero-brand-mark{width:min(98vw,1460px);display:grid;place-items:center;transform-style:preserve-3d;animation:logoFloat 11s cubic-bezier(.45,0,.55,1) infinite;will-change:transform}
+.hero-brand-logo{display:block;width:100%;height:auto;max-height:76svh;object-fit:contain;filter:drop-shadow(0 18px 34px rgba(0,0,0,.55)) drop-shadow(0 0 22px rgba(222,183,105,.18));transform:translateZ(22px);animation:logoReveal 1.15s cubic-bezier(.2,.72,.18,1) .08s both}
 .brand-logo{display:block;width:clamp(145px,18vw,205px);height:auto;max-height:64px;object-fit:contain;object-position:left center;filter:drop-shadow(0 4px 14px rgba(216,180,106,.14))}
 @keyframes logoReveal{from{opacity:0;transform:translateY(22px) translateZ(34px) scale(.96)}to{opacity:1;transform:translateY(0) translateZ(34px) scale(1)}}
-@keyframes logoFloat{0%,100%{transform:rotateX(0deg) rotateY(-2deg) translateY(0)}25%{transform:rotateX(2deg) rotateY(1deg) translateY(-7px)}50%{transform:rotateX(0deg) rotateY(3deg) translateY(-2px)}75%{transform:rotateX(-1.5deg) rotateY(0deg) translateY(5px)}}
+@keyframes logoFloat{0%,100%{transform:perspective(1400px) rotateX(0deg) rotateY(-3deg) translateY(0)}25%{transform:perspective(1400px) rotateX(2deg) rotateY(2deg) translateY(-10px)}50%{transform:perspective(1400px) rotateX(0deg) rotateY(4deg) translateY(-3px)}75%{transform:perspective(1400px) rotateX(-2deg) rotateY(-1deg) translateY(7px)}}
 @keyframes keyDrift{from{transform:rotate(-13deg) translate3d(-1.5%,0,0) scale(1.12)}to{transform:rotate(-8deg) translate3d(1.5%,-1%,0) scale(1.18)}}
 @keyframes brandGlow{from{transform:scale(.92);opacity:.62}to{transform:scale(1.1);opacity:1}}
 .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
@@ -171,8 +171,8 @@ html.motion-ready .reveal.in{opacity:1;transform:none}
 #inicio+.marquee+.section{padding-top:clamp(56px,7vw,100px)}
 .depth-label span svg{width:18px;height:18px;display:block}
 .btn svg{stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:640px){.nav{height:68px}.brand-logo{width:clamp(128px,36vw,158px);max-height:58px}.hero.hero-brand{height:calc(100svh - 68px);min-height:560px;max-height:820px;padding:18px 12px}.hero-brand-mark{width:100%;max-width:100%}.hero-brand-logo{width:100%;max-height:54svh}.hero-key-atmosphere{opacity:.17;filter:blur(19px)}}
-@media(max-width:380px){.hero.hero-brand{min-height:530px}.hero-brand-logo{max-height:48svh}}
+@media(max-width:640px){.nav{height:68px}.brand-logo{width:clamp(128px,36vw,158px);max-height:58px}.hero.hero-brand{height:calc(100svh - 68px);min-height:560px;max-height:820px;padding:18px 12px}.hero-brand-mark{width:100%;max-width:100%}.hero-brand-logo{width:100%;max-height:62svh}.hero-key-atmosphere{opacity:.17;filter:blur(19px)}}
+@media(max-width:380px){.hero.hero-brand{min-height:530px}.hero-brand-logo{max-height:56svh}}
 @media(prefers-reduced-motion:reduce){.hero-brand-mark,.hero-key-atmosphere,.hero-brand-glow{animation:none!important}.hero-brand-logo{animation:none!important}}
 </style>
 </head>
@@ -247,7 +247,7 @@ html.motion-ready .reveal.in{opacity:1;transform:none}
 <div class="contact-side glass reveal" id="ubicacion">
 <span class="kicker">Encuéntranos</span><h3 style="font:800 24px var(--display);margin-top:16px">Los Palos Grandes, Caracas.</h3>
 <div class="address">1era. Avenida Los Palos Grandes<br>Edificio Flora, PB, Local A<br>Caracas, Venezuela</div>
-<a class="btn" href="https://share.google/aWCn2HoluGT1tkAVz" target="_blank" rel="noopener">Abrir en Google Maps <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+<a class="btn" href="https://www.google.com/maps/search/?api=1&query=Auto+Cerrajer%C3%ADa+El+Conde+Edificio+Flora+Los+Palos+Grandes+Caracas+Venezuela" target="_blank" rel="noopener">Abrir en Google Maps <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
 <div class="contact-item"><span class="contact-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.7L7.1 10.3a16 16 0 0 0 6 6l1.9-1.9a2 2 0 0 1 1.7-.6l3 .5a2 2 0 0 1 1.7 2.6Z"/></svg></span><span><small>Teléfono</small><b><a href="tel:+582122845486">0212-284.5486</a></b></span></div>
 <div class="contact-item"><span class="contact-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.2-5.3A8.4 8.4 0 1 1 21 11.5Z"/></svg></span><span><small>WhatsApp</small><b><a href="https://wa.me/584126031178" target="_blank" rel="noopener">0412-603.1178</a></b></span></div>
 <div class="payments"><span class="pill">Efectivo</span><span class="pill">Punto de venta</span><span class="pill">Pago móvil</span></div>
